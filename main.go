@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	ircc "irc_connection"
-	sh "say_hi"
+	ircc "github.com/SkadiTheWolf/InfinitumBotty-Go/irc_connection"
+	sh "github.com/SkadiTheWolf/InfinitumBotty-Go/say_hi"
 )
 
 func main() {

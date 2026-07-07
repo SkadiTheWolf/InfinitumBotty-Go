@@ -1,8 +1,9 @@
 package say_hi
 
 import (
-	ircc "irc_connection"
 	"regexp"
+
+	ircc "github.com/SkadiTheWolf/InfinitumBotty-Go/irc_connection"
 )
 
 type SayHiMessageHandler struct {
