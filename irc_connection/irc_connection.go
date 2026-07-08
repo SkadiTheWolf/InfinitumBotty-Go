@@ -19,27 +19,25 @@ type ircMessageHandler interface {
 	Handle(string) error
 }
 
-func (c *IrcConnection) Run(rest ...ircMessageHandler) error {
+func (c *IrcConnection) Run(h ircMessageHandler) error {
 	r, _ := regexp.Compile("^PING :([^\n]+)\n")
 	defer c.connection.Close()
 	for {
-		for _, h := range rest {
-			msg, err := c.reader.ReadString('\n')
-			if err != nil {
-				return err
-			}
-			if len(msg) > 0 {
-				fmt.Printf(msg)
-			}
-			err = h.Handle(msg)
-			if err != nil {
-				return err
-			}
+		msg, err := c.reader.ReadString('\n')
+		if err != nil {
+			return err
+		}
+		if len(msg) > 0 {
+			fmt.Printf(msg)
+		}
+		err = h.Handle(msg)
+		if err != nil {
+			return err
+		}
 
-			matches := r.FindStringSubmatch(msg)
-			if len(matches) > 1 {
-				c.Say("PONG " + matches[1])
-			}
+		matches := r.FindStringSubmatch(msg)
+		if len(matches) > 1 {
+			c.Say("PONG " + matches[1])
 		}
 	}
 }
