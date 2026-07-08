@@ -5,7 +5,8 @@ import (
 	"os"
 
 	ircc "github.com/SkadiTheWolf/InfinitumBotty-Go/irc_connection"
-	sh "github.com/SkadiTheWolf/InfinitumBotty-Go/say_hi"
+	//sh "github.com/SkadiTheWolf/InfinitumBotty-Go/say_hi"
+	test "github.com/SkadiTheWolf/InfinitumBotty-Go/test"
 )
 
 func main() {
@@ -15,6 +16,9 @@ func main() {
 		fmt.Println(err)
 		os.Exit(1)
 	}
-	h := sh.NewSayHiMessageHandler(c)
-	c.Run(&h)
+	//h := sh.NewSayHiMessageHandler(c)
+	testMod := test.NewTestMessageHandler(c)
+
+	c.Run(&testMod)
+
 }
