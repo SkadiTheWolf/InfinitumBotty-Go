@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net"
 	"regexp"
+
+	"github.com/SkadiTheWolf/InfinitumBotty-Go/lib"
 )
 
 type IrcConnection struct {
@@ -24,16 +26,14 @@ func (c *IrcConnection) Run(h ircMessageHandler) error {
 	defer c.connection.Close()
 	for {
 		msg, err := c.reader.ReadString('\n')
-		if err != nil {
-			return err
-		}
+		lib.CheckErr(err, "ReadString")
+
 		if len(msg) > 0 {
-			fmt.Printf(msg)
+			fmt.Printf("%s", msg)
 		}
+
 		err = h.Handle(msg)
-		if err != nil {
-			return err
-		}
+		lib.CheckErr(err, "Handle")
 
 		matches := r.FindStringSubmatch(msg)
 		if len(matches) > 1 {
