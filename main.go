@@ -16,5 +16,4 @@ func main() {
 	testMod := test.NewTestMessageHandler(c)
 
 	c.Run(&testMod)
-
 }
